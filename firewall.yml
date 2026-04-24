@@ -1,0 +1,28 @@
+# 简易防火墙系统配置文件
+
+# Redis 配置
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+
+# 服务器配置
+server:
+  port: "8080"
+
+# 白名单配置
+whitelist:
+  - "127.0.0.1"
+  - "192.168.1.1"
+
+# 布谷鸟过滤器配置
+cuckoo_filter:
+  capacity: 100000  # 布谷鸟过滤器容量
+  fp_rate: 0.01     # 误判率
+  bucket_size: 4     # 每个桶的大小
+
+# TTL 配置
+ttl:
+  enabled: true      # 是否启用 TTL
+  duration: 3600     # TTL 时长（秒），默认 1 小时
+  cleanup_interval: 600  # 清理间隔（秒），默认 10 分钟
